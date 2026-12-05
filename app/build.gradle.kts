@@ -16,11 +16,11 @@ android {
     compileSdkMinor = 2
 
     defaultConfig {
-        applicationId = "com.kododake.aabrowser"
+        applicationId = "com.eberhard.aatube"
         minSdk = 35
         targetSdk = 37
-        versionCode = 11
-        versionName = "3.5"
+        versionCode = 1
+        versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -76,7 +76,7 @@ android {
     androidComponents {
         onVariants { variant ->
             val vNameStr = android.defaultConfig.versionName ?: "unknown"
-            val appNameStr = "AABrowser"
+            val appNameStr = "AATube"
             val isDebug = variant.buildType == "debug"
             val debugSuffixStr = if (isDebug) "_debug" else ""
 

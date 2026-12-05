@@ -20,20 +20,22 @@ package com.kododake.aabrowser.data.prefs
 import android.net.Uri
 
 object UrlFormatter {
-    const val DEFAULT_URL = "https://www.google.com"
-    private const val SEARCH_TEMPLATE = "https://www.google.com/search?q=%s"
+    const val DEFAULT_URL = "https://m.youtube.com/"
+    private const val SEARCH_TEMPLATE = "https://m.youtube.com/results?search_query=%s"
 
     fun formatNavigableUrl(raw: String): String {
         val trimmed = raw.trim()
         if (trimmed.isEmpty()) return ""
-        if (isHttpOrHttps(trimmed)) return trimmed
+        if (isHttpOrHttps(trimmed)) {
+            return if (YouTubeOnly.isAllowed(Uri.parse(trimmed))) trimmed else toSearchUrl(trimmed)
+        }
         if (trimmed.contains(" ") || !trimmed.contains(".")) {
             return toSearchUrl(trimmed)
         }
         val candidate = "https://$trimmed"
         return runCatching {
             val uri = Uri.parse(candidate)
-            if (uri.host?.contains(".") == true) candidate else toSearchUrl(trimmed)
+            if (uri.host?.contains(".") == true && YouTubeOnly.isAllowed(uri)) candidate else toSearchUrl(trimmed)
         }.getOrDefault(toSearchUrl(trimmed))
     }
 

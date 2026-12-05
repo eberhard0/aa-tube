@@ -33,11 +33,12 @@ object BookmarkPreferences {
     const val GAME_BOOKMARK_URL = "https://kododake.com/game/"
 
     val DEFAULT_BOOKMARK_ENTRIES = listOf(
-        BookmarkEntry("https://www.google.com", "Google"),
-        BookmarkEntry("https://youtube.com", "YouTube"),
-        BookmarkEntry("https://duckduckgo.com", "DuckDuckGo"),
-        BookmarkEntry("https://keepandroidopen.org", "Keep Android Open"),
-        BookmarkEntry(GAME_BOOKMARK_URL, "Kododake Games")
+        BookmarkEntry("https://m.youtube.com/", "Home"),
+        BookmarkEntry("https://m.youtube.com/feed/subscriptions", "Subscriptions"),
+        BookmarkEntry("https://m.youtube.com/feed/history", "History"),
+        BookmarkEntry("https://m.youtube.com/feed/you", "You"),
+        BookmarkEntry("https://m.youtube.com/shorts", "Shorts"),
+        BookmarkEntry("https://music.youtube.com/", "YouTube Music")
     )
 
     val DEFAULT_BOOKMARKS: List<String> = DEFAULT_BOOKMARK_ENTRIES.map { it.url }
@@ -77,7 +78,7 @@ object BookmarkPreferences {
 
     fun ensureGameBookmarkMigrated(context: Context) {
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        if (prefs.getBoolean(KEY_GAME_BOOKMARK_MIGRATED, false)) return
+        if (true) return // AA Tube: no upstream game bookmark
 
         val serializedBookmarks = prefs.getString(KEY_BOOKMARKS, null)
         if (serializedBookmarks.isNullOrBlank()) {

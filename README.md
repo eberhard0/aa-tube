@@ -1,50 +1,34 @@
-# <img src="https://github.com/user-attachments/assets/fa4252fa-b71e-4c87-9b93-d8ad832434cc" width="48" height="48" valign="bottom" /> AA Browser
+# AA Tube
 
-<a href="https://trendshift.io/repositories/45344" target="_blank"><img src="https://trendshift.io/api/badge/repositories/45344" alt="kododake%2FAABrowser | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
+**YouTube on your Android Auto screen** — a YouTube-only fork of
+[AA Browser](https://github.com/kododake/AABrowser) by kododake (GPLv3).
 
-[![Android](https://img.shields.io/badge/Android-15%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://www.android.com/)
-[![License](https://img.shields.io/badge/License-GPLv3-blue.svg?style=for-the-badge)](https://www.gnu.org/licenses/gpl-3.0)
-[![Sponsor](https://img.shields.io/badge/Sponsor-Buy_Me_a_Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/kododake)
-[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-GitHub_Sponsors-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/kododake)
-[<img src="https://img.shields.io/badge/Download_APK-GitHub_Releases-181717?style=for-the-badge&logo=github&logoColor=white" height="40" alt="Download APK on GitHub Releases">](https://github.com/kododake/AABrowser/releases/latest)
-[<img src="https://github.com/user-attachments/assets/1551eaef-432d-4634-875c-f085870d00a1" alt="Get it on Obtainium" height="40">](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.kododake.aabrowser%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fkododake%2FAABrowser%22%2C%22author%22%3A%22kododake%22%2C%22name%22%3A%22AABrowser%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22filterReleaseNotesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22verifyLatestTag%5C%22%3Afalse%2C%5C%22sortMethodChoice%5C%22%3A%5C%22date%5C%22%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Afalse%2C%5C%22releaseTitleAsVersion%5C%22%3Afalse%2C%5C%22trackOnly%5C%22%3Afalse%2C%5C%22versionExtractionRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22matchGroupToUse%5C%22%3A%5C%22%5C%22%2C%5C%22versionDetection%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Afalse%2C%5C%22useVersionCodeAsOSVersion%5C%22%3Afalse%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22invertAPKFilter%5C%22%3Afalse%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22appName%5C%22%3A%5C%22%5C%22%2C%5C%22appAuthor%5C%22%3A%5C%22%5C%22%2C%5C%22shizukuPretendToBeGooglePlay%5C%22%3Afalse%2C%5C%22allowInsecure%5C%22%3Afalse%2C%5C%22exemptFromBackgroundUpdates%5C%22%3Afalse%2C%5C%22skipUpdateNotifications%5C%22%3Afalse%2C%5C%22about%5C%22%3A%5C%22%5C%22%2C%5C%22refreshBeforeDownload%5C%22%3Afalse%2C%5C%22includeZips%5C%22%3Afalse%2C%5C%22zippedApkFilterRegEx%5C%22%3A%5C%22%5C%22%7D%22%2C%22overrideSource%22%3Anull%7D)
+AA Tube is AA Browser locked to YouTube:
 
-**The ultimate WebView browser experience for Android Auto head units.**
-Transform your "parked time" with a sleek, modern browser designed specifically for the road.
+- Opens on **YouTube**. The start page has six big tiles: **Home, Subscriptions, History, You, Shorts, YouTube Music**.
+- Anything you type in the address bar becomes a **YouTube search**.
+- Links to other websites are **ignored**, so you stay on YouTube. (Google sign-in pages are allowed so you can log in.)
+- Only YouTube links open in AA Tube; it is not offered as a browser for other websites.
+- **No usage reporting.** The upstream app's anonymous "app opened" ping is switched off.
+- Installs **next to** AA Browser (package `com.eberhard.aatube`), signed with the Hindsight key.
+- Everything else (fullscreen video, tabs, desktop/mobile switch, UI scaling, dark theme) works as in AA Browser 3.5.
 
-> [!CAUTION]
-> **Beware of Fake Websites**
-> Fake websites impersonating AA Browser have appeared. **This GitHub repository (https://github.com/kododake/AABrowser) is the ONLY official source.** To prevent malware infections and financial damage, absolutely do not trust or download from any other websites.
-
-> [!NOTE]
-> **Requires Android 15 or later**
->
-> 📲 **Easy Install:** No need for a special installer. Just download and install.
->
-> 🚀 **Updates:** Using **[Obtainium](https://github.com/ImranR98/Obtainium)** (linked above) is recommended to keep the app automatically up to date without limitations. Alternatively, you can download the APK from [GitHub Releases](https://github.com/kododake/AABrowser/releases).
+Requires **Android 15 or later**.
 
 ---
 
-<div align="center">
-  <img width="80%" src="docs/img/aabrowser3.gif" alt="AA Browser showcase screenshot" />
-</div>
+## 📲 Install
 
-## ✨ Key Features
+1. Download `AATube-x.y.z.apk` (from Releases, or the copy in the phone's Downloads).
+2. Open it and tap **Install**. If Android asks, allow installing from this source.
+3. Open **AA Tube** once on the phone and allow what it asks for.
+4. Do the Android Auto steps below, then connect to the car.
 
-- 🎨 **Material 3 Expressive UI:** Built specifically for car screens with fluid expressive animations, modern bottom sheets, and true-black AMOLED theme.
-- 🎬 **Immersive Video & Fullscreen:** Stream DRM-protected video (Widevine L3) and toggle instant fullscreen with a single tap for parked entertainment.
-- 🚀 **Dynamic Start Page:** Up to 6 quick-link tiles with smooth drag-and-drop reordering, cached site icons, and custom background image support.
-- 🗂️ **Desktop-Class Tab Management:** Easily open, switch, close, and restore multiple browser tabs directly from your dashboard.
-- 🚗 **Car-First Controls:** One-touch mobile/desktop mode switching, global UI scaling, and intuitive bookmark management designed for head units.
+### 🔑 Signing in to YouTube
 
-### 📸 Screenshots
-
-<div align="center">
-  <img width="44%" src="docs/screenshots/litemode-v3_0.png" alt="AA Browser light mode live screenshot" />
-  <img width="44%" src="docs/screenshots/darkmode-v3_0.png" alt="AA Browser dark mode live screenshot" />
-</div>
-
----
+Tap the profile/avatar on YouTube and sign in with Google.
+Google sometimes refuses sign-in inside apps ("This browser or app may not be secure").
+If that happens, search and play still work without signing in.
 
 ## 📱 Quick Start & Safety 🚦
 
@@ -70,16 +54,23 @@ To use this app, you must unlock the hidden Developer Settings.
 ## ❓ Troubleshooting
 
 **App not starting?**
-If the app fails to launch, try opening a non-Google Maps navigation app (such as **Waze**) first, then open AA Browser.
+If the app fails to launch, try opening a non-Google Maps navigation app (such as **Waze**) first, then open AA Tube.
 
 ---
 
-## ⚠️ Current Issues
+## ⚠️ Known limits
 
-- 🚫 **No Ad Blocking:** Ad filtering is not currently implemented. *(💡 **Tip:** If you want to use your own favorite browser with built-in ad-blocking or other apps like VLC on Android Auto, check out **[AA Anything](https://github.com/kododake/AAAnything)**, another app I built!)*
-- 🚗 **Stationary Use Only**
+- 🚫 **No ad blocking.** YouTube ads play as normal.
+- 🔐 **Google sign-in** may be refused inside the app (see above).
+- 🚗 **Stationary use only.**
 
 ---
+
+## 📜 License & credit
+
+AA Tube is a modified version of **AA Browser** — https://github.com/kododake/AABrowser —
+by kododake and contributors, licensed under the **GNU GPL v3** (see `LICENSE`).
+This fork is also GPLv3. YouTube is a trademark of Google LLC; AA Tube is not affiliated with Google or YouTube.
 
 ## 🤝 Contributors
 
@@ -139,14 +130,9 @@ Every contribution makes AA Browser better!
 
 ---
 
-## 🛡️ Privacy, Reimagined
-I care about the app's growth, but I care about your privacy even more. This app is designed with a **Transparency-First** policy:
+## 🛡️ Privacy
 
-> [!IMPORTANT]
-> **I have ZERO interest in your browsing habits.**
-> - 🚫 **No URL Tracking:** I don't (and physically can't) see which websites you visit, what you search, or what you type.
-> - 🕵️ **Self-Hosted Analytics:** I use a private **Umami** instance. No IP track, No Google, No Meta, no Big Tech trackers.
-> - 🆔 **Anonymous Data:** I only see **"The app was opened"** and **This App Versions**. I use a random, anonymous UUID that isn't tied to your device ID or personal info.
+AA Tube sends **no analytics** at all (the upstream Umami ping is disabled). YouTube/Google see what they normally see in a browser.
 
 ---
 

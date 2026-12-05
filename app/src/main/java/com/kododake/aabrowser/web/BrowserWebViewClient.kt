@@ -49,8 +49,12 @@ class BrowserWebViewClient(
     private fun handleUri(uri: Uri?): Boolean {
         if (uri == null) return false
         val scheme = uri.scheme?.lowercase()
-        if (scheme == null || scheme in setOf("http", "https", "about", "file", "data", "javascript")) {
+        if (scheme == null || scheme in setOf("about", "file", "data", "javascript")) {
             return false
+        }
+        if (scheme == "http" || scheme == "https") {
+            // AA Tube: stay on YouTube; links to other sites are ignored.
+            return !com.kododake.aabrowser.data.prefs.YouTubeOnly.isAllowed(uri)
         }
         return true
     }

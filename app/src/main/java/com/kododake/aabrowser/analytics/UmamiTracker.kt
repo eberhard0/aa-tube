@@ -54,6 +54,7 @@ class UmamiTracker(context: Context) {
     }
 
     fun trackEvent(eventName: String, eventData: Map<String, String>? = null) {
+        if (DISABLED) return
         val payload = buildJsonObject {
             put("type", "event")
             put("payload", buildJsonObject {
@@ -94,6 +95,8 @@ class UmamiTracker(context: Context) {
 
     private companion object {
         private const val TAG = "UmamiTracker"
+        // AA Tube is a private fork: never report to the upstream stats server.
+        private const val DISABLED = true
         private const val PREFS_NAME = "umami_prefs"
         private const val KEY_USER_ID = "user_id"
         private const val WEBSITE_ID = "0429c890-e9a6-4370-8434-a05aaa54249d"
