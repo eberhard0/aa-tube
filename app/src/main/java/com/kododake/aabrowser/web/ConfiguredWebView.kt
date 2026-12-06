@@ -92,6 +92,12 @@ fun configureWebView(
             }
         }
 
+        // AA Tube: don't send the "X-Requested-With: <package>" header. Google uses it to
+        // spot in-app browsers and refuses sign-in ("This browser or app may not be secure").
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.REQUESTED_WITH_HEADER_ALLOW_LIST)) {
+            androidx.webkit.WebSettingsCompat.setRequestedWithHeaderOriginAllowList(settings, emptySet())
+        }
+
         UserAgentManager.applyBrowserIdentity(this, userAgentProfile, useDesktopMode)
 
         CookieManager.getInstance().also {

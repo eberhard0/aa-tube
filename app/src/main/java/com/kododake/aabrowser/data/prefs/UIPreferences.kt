@@ -85,7 +85,7 @@ object UIPreferences {
 
     fun getUserAgentProfile(context: Context): UserAgentProfile {
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        val raw = prefs.getString(KEY_USER_AGENT_PROFILE, UserAgentProfile.ANDROID_CHROME.storageKey)
+        val raw = prefs.getString(KEY_USER_AGENT_PROFILE, UserAgentProfile.FIREFOX.storageKey) // AA Tube: Firefox identity lets Google sign-in through
         return UserAgentProfile.fromKey(raw)
     }
 
