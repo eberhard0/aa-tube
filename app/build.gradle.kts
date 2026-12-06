@@ -58,6 +58,11 @@ android {
         }
     }
 
+    // Compress the native libraries (the Firefox engine is ~3x bigger stored uncompressed).
+    packaging {
+        jniLibs { useLegacyPackaging = true }
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_21
         targetCompatibility = JavaVersion.VERSION_21
