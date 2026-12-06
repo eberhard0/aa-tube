@@ -27,4 +27,9 @@
 }
 -keepclassmembers class androidx.compose.foundation.lazy.LazyListScrollPosition {
     private java.lang.Object lastKnownFirstItemKey;
-}
+}
+
+# AA Tube: GeckoView (sign-in screen)
+-keep class org.mozilla.geckoview.** { *; }
+-keep class org.mozilla.gecko.** { *; }
+-dontwarn org.mozilla.**

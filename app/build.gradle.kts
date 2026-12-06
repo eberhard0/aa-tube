@@ -19,8 +19,9 @@ android {
         applicationId = "com.eberhard.aatube"
         minSdk = 35
         targetSdk = 37
-        versionCode = 2
-        versionName = "1.0.1"
+        versionCode = 3
+        versionName = "1.1.0"
+        ndk { abiFilters += "arm64-v8a" }
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -114,6 +115,8 @@ dependencies {
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.webkit)
+    // Firefox engine, only for the Google sign-in screen (WebView sign-in is blocked by Google)
+    implementation("org.mozilla.geckoview:geckoview-arm64-v8a:161.0.20261130185826")
     implementation(libs.google.material)
     implementation(libs.androidx.car.app)
     implementation(libs.zxing.core)

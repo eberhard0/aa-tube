@@ -26,9 +26,18 @@ Requires **Android 15 or later**.
 
 ### 🔑 Signing in to YouTube
 
-Tap the profile/avatar on YouTube and sign in with Google.
-Google sometimes refuses sign-in inside apps ("This browser or app may not be secure").
-If that happens, search and play still work without signing in.
+Google blocks sign-in inside Android's built-in web view ("This browser or app may not be secure").
+So when you tap **Sign in** on YouTube, AA Tube opens its own **Sign in to YouTube** screen that runs
+on **Firefox's engine** (GeckoView), which Google accepts.
+
+1. Do this **on the phone**, before driving.
+2. Tap the avatar / **Sign in** on YouTube in AA Tube.
+3. Log in with Google on the screen that opens.
+4. AA Tube copies the login over and goes back to YouTube, signed in. (If it waits, tap **Done**.)
+
+The login is only copied inside the app (Firefox screen → YouTube view). Nothing is sent anywhere else.
+
+---
 
 ## 📱 Quick Start & Safety 🚦
 
@@ -61,7 +70,7 @@ If the app fails to launch, try opening a non-Google Maps navigation app (such a
 ## ⚠️ Known limits
 
 - 🚫 **No ad blocking.** YouTube ads play as normal.
-- 🔐 **Google sign-in** may be refused inside the app (see above).
+- 📦 The Firefox engine for sign-in makes the APK bigger (arm64 phones only).
 - 🚗 **Stationary use only.**
 
 ---

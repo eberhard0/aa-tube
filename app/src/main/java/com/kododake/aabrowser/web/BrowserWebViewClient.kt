@@ -43,16 +43,30 @@ class BrowserWebViewClient(
         if (CleartextNavigationHandler.handleCleartextIfNeeded(view, uri, callbacks, onPageStart = false)) {
             return true
         }
-        return handleUri(uri)
+        return handleUri(uri, view)
     }
 
-    private fun handleUri(uri: Uri?): Boolean {
+    private var lastSignInLaunchMs = 0L
+
+    private fun openSignIn(view: WebView) {
+        val now = System.currentTimeMillis()
+        if (now - lastSignInLaunchMs < 2_000L) return
+        lastSignInLaunchMs = now
+        com.kododake.aabrowser.signin.GoogleSignInActivity.start(view.context, view.url)
+    }
+
+    private fun handleUri(uri: Uri?, view: WebView): Boolean {
         if (uri == null) return false
         val scheme = uri.scheme?.lowercase()
         if (scheme == null || scheme in setOf("about", "file", "data", "javascript")) {
             return false
         }
         if (scheme == "http" || scheme == "https") {
+            // AA Tube: Google blocks sign-in in WebView, so sign in with the Firefox engine instead.
+            if (com.kododake.aabrowser.signin.GoogleSignInActivity.isSignInUrl(uri)) {
+                openSignIn(view)
+                return true
+            }
             // AA Tube: stay on YouTube; links to other sites are ignored.
             return !com.kododake.aabrowser.data.prefs.YouTubeOnly.isAllowed(uri)
         }
@@ -64,6 +78,13 @@ class BrowserWebViewClient(
         val stringUrl = url ?: return
         val uri = Uri.parse(stringUrl)
         val scheme = uri.scheme?.lowercase()
+
+        if (com.kododake.aabrowser.signin.GoogleSignInActivity.isSignInUrl(uri)) {
+            view.stopLoading()
+            if (view.canGoBack()) view.goBack()
+            openSignIn(view)
+            return
+        }
 
         if (scheme == "http") {
             val allowedOnce = view.getTag(R.id.webview_allow_once_uri_tag) as? String
